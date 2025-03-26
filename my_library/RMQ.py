@@ -12,7 +12,7 @@ class SegmentTree(object):
         while self.n < len(init_array):
             self.n *= 2
         self.dat = [0] * (2 * self.n - 1)
-        for i in range(len(a_list)):
+        for i in range(len(init_array)):
             self.dat[self.n - 1 + i] = init_array[i]
         for i in range(self.n - 2, -1, -1):
             self.dat[i] = self.seg_func(self.dat[2 * i + 1], self.dat[2 * i + 2])
